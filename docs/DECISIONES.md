@@ -31,3 +31,9 @@ Sin misiones ni combate. La interacción es recorrer, mirar, manejar naves y lee
 ## D7 — Trabajo en equipo (2026-12-20)
 Claude Code en el PC es el taller de programación; el chat de Claude es la sala de diseño e investigación.
 Este repositorio (CLAUDE.md y docs/) es la memoria compartida entre ambos.
+
+## D8 — Terreno por bloques con alturas en doble precisión (2026-12-20)
+Arrakis se genera como esfera-cubo con quadtree de bloques. Las alturas grandes se calculan en un Web Worker
+(doble precisión) y el detalle fino en el sombreador con coordenadas locales, para evitar temblores a escala
+planetaria. Se usa three.js actual con WebGPURenderer y TSL, desarrollado primero en una página de laboratorio.
+Detalle en `docs/diseno/FASE1_TERRENO.md`.

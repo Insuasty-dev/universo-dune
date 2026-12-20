@@ -8,7 +8,7 @@ Cada fase deja algo que se puede ver y probar. Se trabaja una fase a la vez.
 - Núcleo de astronomía en TypeScript con pruebas (`src/nucleo/astro.ts`).
 - Fuentes tipográficas locales. Documentos de visión, decisiones y canon.
 
-## Fase 1 — Terreno de Arrakis (el "wow")
+## Fase 1 — Terreno de Arrakis (el "wow") — diseño en `docs/diseno/FASE1_TERRENO.md`
 - Planeta como esfera-cubo dividida en bloques con nivel de detalle (quadtree): de órbita a suelo sin cortes.
 - Relieve calculado en la tarjeta de video: dunas alineadas con el viento (crestas, barjanes, dunas lineales),
   llanuras de grava, roca de la Muralla Escudo, cañones secos, salinas y mesetas.

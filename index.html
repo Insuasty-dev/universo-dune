@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universo de Dune — explorador a escala real</title>
+<meta name="description" content="Simulador 3D en español del universo de Dune a escala real: se vuela libremente, como en un videojuego de exploración espacial, desde la corte de una casa noble hasta la superficie de los planetas, sus sistemas estelares, el Imperio alrededor de la Tierra, la Vía Láctea, las galaxias vecinas y el universo observable. Incluye un libro-glosario del Imperio, calculadora de distancias y tiempos de viaje, y tabla del poder de cada facción. Estética de espacio nocturno con planetas de arena y especia.">
+
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Universo 3D de Dune. Haz clic para volar."></canvas>
+<div id="labels"></div>
+<div id="cross"></div><div id="aim"></div><div id="toast" role="status"></div>
+<header id="top">
+ <div><h1>El universo de Dune</h1><nav id="crumb" aria-label="Dónde estás"></nav></div>
+ <div class="tools">
+  <button id="bMode" aria-pressed="false">Modo: Explorar</button>
+  <button id="bComp" aria-label="Mirar al norte"><span id="needle" style="display:inline-block">▲</span> N</button>
+  <button id="bTravel">Viajar a…</button>
+  <button id="bBook">Libro del Imperio</button>
+  <button id="bDist">Distancias</button>
+  <button id="bReal" aria-pressed="false">Escala real</button>
+ <button id="bPower">Poder</button>
+  <button id="bFull">Pantalla completa</button>
+ </div>
+</header>
+<nav id="ladder" aria-label="Niveles de zoom"></nav>
+<div id="hud"></div>
+<aside id="panel" aria-live="polite"><button id="bMin" aria-label="Minimizar panel">▾</button><div id="pbody"></div></aside>
+<div id="joy" aria-label="Joystick de movimiento"><span></span></div>
+<div id="updn"><button id="bUp" aria-label="Subir">Subir</button><button id="bDn" aria-label="Bajar">Bajar</button><button id="bSp" aria-label="Cambiar velocidad">×1</button></div>
+
+<div id="travel" class="sheet" hidden><div class="card"><button class="x" data-close aria-label="Cerrar">✕</button><h2>Viajar a…</h2><p class="note">El viaje es automático: te alejas, cruzas y vuelves a acercarte, todo a escala real.</p><div id="tlist" class="tgrid"></div></div></div>
+<div id="power" class="sheet" hidden><div class="card"><button class="x" data-close aria-label="Cerrar">✕</button><h2>¿Quién tiene más poder?</h2><p class="note">Puntajes de 0 a 10 en cinco tipos de poder, tal como están las cosas al inicio del primer libro. Es una lectura para entender el equilibrio, no datos oficiales.</p><div id="pgrid" class="pgrid"></div></div></div>
+<div id="dist" class="sheet" hidden><div class="card"><button class="x" data-close aria-label="Cerrar">✕</button><h2>Distancias y tiempos de viaje</h2><p class="note">Distancias reales para las estrellas que existen de verdad; para las estrellas inventadas del libro, la posición es ilustrativa.</p>
+ <div class="calc"><label>Desde<select id="dFrom"></select></label><label>Hasta<select id="dTo"></select></label></div>
+ <div id="dOut"></div><h3 style="color:var(--sand);font:600 15px Inter">Todos los planetas, vistos desde la Tierra</h3><div class="scroll"><table id="dTab"></table></div><p class="note">* Estrella inventada por el libro: distancia ilustrativa.</p></div></div>
+<div id="book" class="sheet" hidden><div class="card" role="dialog" aria-label="Libro del Imperio">
+ <div id="bkIdx"><header><h2 style="margin:0;font:400 26px Marcellus,serif;color:var(--sand)">Libro del Imperio</h2><input id="bkQ" type="search" placeholder="Buscar: especia, Mentat, sietch…" aria-label="Buscar en el libro"></header><div id="bkList"></div></div>
+ <div id="bkPage"><button id="bkClose" data-close aria-label="Cerrar">✕</button><article id="bkArt"></article></div>
+</div></div>
+<div id="loading">Plegando el espacio…<small>Generando estrellas y planetas</small></div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
